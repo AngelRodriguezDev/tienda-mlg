@@ -1,0 +1,11 @@
+<h1>Tienda MLG</h1>
+<p>Cantidad: {{ cantidad() }}</p>
+<p>Total: {{ total() }}</p>
+<button (click)="agregar()">Agregar</button>
+<button (click)="quitar()" [disabled]="cantidad() === 0">Quitar</button>
+
+@if (cantidad() === 0) {
+  <p>Tu carrito está vacío</p>
+}
+
+<router-outlet />
