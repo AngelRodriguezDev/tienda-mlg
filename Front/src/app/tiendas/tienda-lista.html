@@ -1,0 +1,15 @@
+﻿<h2>Tiendas</h2>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (error()) {
+  <p>{{ error() }}</p>
+} @else {
+  <ul>
+    @for (tienda of tiendas(); track tienda.id) {
+      <li>{{ tienda.sucursal }}: {{ tienda.direccion }}</li>
+    } @empty {
+      <li>No hay tiendas registradas</li>
+    }
+  </ul>
+}
