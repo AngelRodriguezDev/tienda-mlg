@@ -1,6 +1,19 @@
-@Mlg.Api_HostAddress = http://localhost:5260
+@host = http://localhost:5260
 
-GET {{Mlg.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Crear
+POST {{host}}/api/tiendas
+Content-Type: application/json
 
-###
+{ "sucursal": "Sur", "direccion": "Av. Hidalgo 44" }
+
+### Listar
+GET {{host}}/api/tiendas
+
+### Actualizar
+PUT {{host}}/api/tiendas/1
+Content-Type: application/json
+
+{ "sucursal": "Centro Histórico", "direccion": "Av. Juárez 10" }
+
+### Eliminar
+DELETE {{host}}/api/tiendas/4

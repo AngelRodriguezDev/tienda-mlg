@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Mlg.Data;
+using Mlg.Business.Tiendas;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +12,8 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<TiendaDbContext>(o =>
     o.UseSqlServer(builder.Configuration.GetConnectionString("Tienda")));
+builder.Services.AddScoped<ITiendaService, TiendaService>();
+
 
 var app = builder.Build();
 
