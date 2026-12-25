@@ -15,8 +15,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Business\Mlg.Business.csproj" />
-    <ProjectReference Include="..\Data\Mlg.Data.csproj" />
+    <ProjectReference Include="..\..\Business\Mlg.Business.csproj" />
+    <ProjectReference Include="..\..\Data\Mlg.Data.csproj" />
   </ItemGroup>
 
 </Project>
