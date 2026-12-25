@@ -53,7 +53,7 @@ namespace Mlg.Data.Migrations
                     b.HasIndex("Codigo")
                         .IsUnique();
 
-                    b.ToTable("Articulos");
+                    b.ToTable("Articulos", (string)null);
                 });
 
             modelBuilder.Entity("Mlg.Entities.ArticuloTienda", b =>
@@ -71,7 +71,7 @@ namespace Mlg.Data.Migrations
 
                     b.HasIndex("TiendaId");
 
-                    b.ToTable("ArticuloTiendas");
+                    b.ToTable("ArticuloTiendas", (string)null);
                 });
 
             modelBuilder.Entity("Mlg.Entities.Cliente", b =>
@@ -107,7 +107,7 @@ namespace Mlg.Data.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.ToTable("Clientes");
+                    b.ToTable("Clientes", (string)null);
                 });
 
             modelBuilder.Entity("Mlg.Entities.ClienteArticulo", b =>
@@ -140,7 +140,7 @@ namespace Mlg.Data.Migrations
 
                     b.HasIndex("ClienteId");
 
-                    b.ToTable("ClienteArticulos");
+                    b.ToTable("ClienteArticulos", (string)null);
                 });
 
             modelBuilder.Entity("Mlg.Entities.Tienda", b =>
@@ -161,7 +161,7 @@ namespace Mlg.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Tiendas");
+                    b.ToTable("Tiendas", (string)null);
                 });
 
             modelBuilder.Entity("Mlg.Entities.ArticuloTienda", b =>

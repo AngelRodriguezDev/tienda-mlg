@@ -1,2 +1,15 @@
 <Solution>
+  <Folder Name="/Business/">
+    <Project Path="Business/Mlg.Business.csproj" />
+  </Folder>
+  <Folder Name="/Data/">
+    <Project Path="Data/Mlg.Data.csproj" />
+  </Folder>
+  <Folder Name="/Entities/">
+    <Project Path="Entities/Mlg.Entities.csproj" />
+  </Folder>
+  <Folder Name="/Front/" />
+  <Folder Name="/Front/Api/">
+    <Project Path="Front/Api/Mlg.Api.csproj" />
+  </Folder>
 </Solution>
