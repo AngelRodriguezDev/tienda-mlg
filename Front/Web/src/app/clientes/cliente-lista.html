@@ -1,0 +1,33 @@
+﻿<h2>Clientes</h2>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (error()) {
+  <p>{{ error() }}</p>
+} @else {
+  <table>
+    <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Correo</th>
+      <th>Dirección</th>
+      <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+      @for (cliente of clientes(); track cliente.id) {
+        <tr>
+          <td>{{ cliente.nombre }} {{ cliente.apellidos }}</td>
+          <td>{{ cliente.email }}</td>
+          <td>{{ cliente.direccion }}</td>
+          <td>
+            @if (cliente.id === auth.cliente()?.id) {
+              <a [routerLink]="['/clientes', cliente.id, 'editar']">Editar</a>
+              <button type="button" (click)="eliminar(cliente)">Eliminar</button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

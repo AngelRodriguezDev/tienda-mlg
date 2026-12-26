@@ -14,3 +14,4 @@ export interface Sesion {
 export interface Registro extends Omit<Cliente, 'id'> {
   password: string;
 }
+

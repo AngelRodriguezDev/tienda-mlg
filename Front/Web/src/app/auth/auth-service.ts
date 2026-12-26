@@ -15,10 +15,7 @@ export class AuthService {
 
   login(email: string, password: string) {
     return this.http.post<Sesion>('/api/auth/login', { email, password }).pipe(
-      tap(sesion => {
-        sessionStorage.setItem(CLAVE, JSON.stringify(sesion));
-        this.sesion.set(sesion);
-      }),
+      tap(sesion => this.guardar(sesion)),
     );
   }
 
@@ -29,6 +26,16 @@ export class AuthService {
   salir() {
     sessionStorage.removeItem(CLAVE);
     this.sesion.set(null);
+  }
+
+  actualizarCliente(cliente: Cliente) {
+    const sesion = this.sesion();
+    if (sesion) this.guardar({ ...sesion, cliente });
+  }
+
+  private guardar(sesion: Sesion) {
+    sessionStorage.setItem(CLAVE, JSON.stringify(sesion));
+    this.sesion.set(sesion);
   }
 
   private leer(): Sesion | null {

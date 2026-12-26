@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Mlg.Business.Clientes;
 using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 
 namespace Mlg.Api.Controllers;
 
@@ -38,6 +39,7 @@ public class ClientesController(IClienteService servicio) : ControllerBase
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Actualizar(int id, ActualizarClienteDto dto)
     {
+        if (User.FindFirstValue("sub") != id.ToString()) return Forbid();
         if (await servicio.EmailEnUsoAsync(dto.Email, id))
             return Problem("Ya existe un cliente con ese correo", statusCode: 400);
 
@@ -47,6 +49,7 @@ public class ClientesController(IClienteService servicio) : ControllerBase
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Eliminar(int id)
     {
+        if (User.FindFirstValue("sub") != id.ToString()) return Forbid();
         if (await servicio.TieneComprasAsync(id))
             return Problem("No se puede eliminar: el cliente tiene compras", statusCode: 409);
 

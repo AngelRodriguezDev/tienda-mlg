@@ -3,6 +3,7 @@
   @if (auth.cliente(); as cliente) {
     <span>Hola, {{ cliente.nombre }}</span>
     <button type="button" (click)="salir()">Salir</button>
+    <a routerLink="/clientes">Clientes</a>
   } @else {
     <a routerLink="/login">Iniciar sesión</a>
   }
