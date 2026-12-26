@@ -1,5 +1,11 @@
 <h1>Tienda MLG</h1>
 <nav>
+  @if (auth.cliente(); as cliente) {
+    <span>Hola, {{ cliente.nombre }}</span>
+    <button type="button" (click)="salir()">Salir</button>
+  } @else {
+    <a routerLink="/login">Iniciar sesión</a>
+  }
   <a routerLink="/tiendas">Tiendas</a>
   <a routerLink="/articulos">Artículos</a>
 </nav>

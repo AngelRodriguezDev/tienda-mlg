@@ -64,6 +64,15 @@ public class ClienteService(TiendaDbContext db, IPasswordHasher<Cliente> hasher)
         await db.SaveChangesAsync();
         return true;
     }
+    public async Task<ClienteDto?> ValidarCredencialesAsync(string email, string password)
+    {
+        var normalizado = Normalizar(email);
+        var cliente = await db.Clientes.FirstOrDefaultAsync(c => c.Email == normalizado);
+        if (cliente is null) return null;
 
+        var resultado = hasher.VerifyHashedPassword(cliente, cliente.PasswordHash, password);
+        return resultado == PasswordVerificationResult.Failed ? null : await ObtenerAsync(cliente.Id);
+    }
+    
     private static string Normalizar(string email) => email.Trim().ToLowerInvariant();
 }

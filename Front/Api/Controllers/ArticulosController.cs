@@ -1,14 +1,17 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Mlg.Business.Articulos;
 
 namespace Mlg.Api.Controllers;
 
 [ApiController]
 [Route("api/articulos")]
+[Authorize]
 public class ArticulosController(IArticuloService servicio) : ControllerBase
 {
     
     [HttpGet]
+    [AllowAnonymous]
     public async Task<ActionResult<List<ArticuloDto>>> Listar()
     {
         var articulos = await servicio.ListarAsync();
@@ -16,6 +19,7 @@ public class ArticulosController(IArticuloService servicio) : ControllerBase
     }
     
     [HttpGet("{id:int}")]
+    [AllowAnonymous]
     public async Task<ActionResult<ArticuloDto>> Obtener(int id)
     {
         var articulo = await servicio.ObtenerAsync(id);

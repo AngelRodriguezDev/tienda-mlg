@@ -9,4 +9,5 @@ public interface IClienteService
     Task<bool> ActualizarAsync(int id, ActualizarClienteDto dto);
     Task<bool> TieneComprasAsync(int id);
     Task<bool> EliminarAsync(int id);
+    Task<ClienteDto?> ValidarCredencialesAsync(string email, string password);
 }

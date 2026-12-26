@@ -1,10 +1,12 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Mlg.Business.Clientes;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Mlg.Api.Controllers;
 
 [ApiController]
 [Route("api/clientes")]
+[Authorize]
 public class ClientesController(IClienteService servicio) : ControllerBase
 {
     
@@ -23,6 +25,7 @@ public class ClientesController(IClienteService servicio) : ControllerBase
     }
 
     [HttpPost]
+    [AllowAnonymous]
     public async Task<ActionResult<ClienteDto>> Crear(CrearClienteDto dto)
     {
         if (await servicio.EmailEnUsoAsync(dto.Email))

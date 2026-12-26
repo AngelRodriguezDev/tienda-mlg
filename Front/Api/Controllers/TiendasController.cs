@@ -1,17 +1,21 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Mlg.Business.Tiendas;
 
 namespace Mlg.Api.Controllers;
 
 [ApiController]
 [Route("api/tiendas")]
+[Authorize]
 public class TiendasController(ITiendaService servicio) : ControllerBase
 {
     [HttpGet]
+    [AllowAnonymous]
     public async Task<ActionResult<List<TiendaDto>>> Listar() =>
         await servicio.ListarAsync();
 
     [HttpGet("{id:int}")]
+    [AllowAnonymous]
     public async Task<ActionResult<TiendaDto>> Obtener(int id)
     {
         var tienda = await servicio.ObtenerAsync(id);

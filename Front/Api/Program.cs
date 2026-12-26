@@ -5,6 +5,10 @@ using Mlg.Business.Tiendas;
 using Microsoft.AspNetCore.Identity;
 using Mlg.Business.Clientes;
 using Mlg.Entities;
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using Mlg.Api.Auth;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,6 +24,22 @@ builder.Services.AddScoped<ITiendaService, TiendaService>();
 builder.Services.AddScoped<IArticuloService, ArticuloService>();
 builder.Services.AddScoped<IClienteService, ClienteService>();
 builder.Services.AddSingleton<IPasswordHasher<Cliente>, PasswordHasher<Cliente>>();
+builder.Services.AddSingleton<TokenService>();
+
+var jwt = builder.Configuration.GetSection("Jwt");
+var llave = jwt["Key"] ?? throw new InvalidOperationException("Falta configurar Jwt:Key");
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(o =>
+    {
+        o.MapInboundClaims = false;
+        o.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidIssuer = jwt["Issuer"],
+            ValidAudience = jwt["Audience"],
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(llave))
+        };
+    });
 
 var app = builder.Build();
 
@@ -30,6 +50,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 
