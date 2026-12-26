@@ -1,5 +1,7 @@
 ﻿<h2>Tiendas</h2>
 
+<a routerLink="/tiendas/nueva">Nueva tienda</a>
+
 @if (cargando()) {
   <p>Cargando...</p>
 } @else if (error()) {
@@ -7,7 +9,11 @@
 } @else {
   <ul>
     @for (tienda of tiendas(); track tienda.id) {
-      <li>{{ tienda.sucursal }}: {{ tienda.direccion }}</li>
+      <li>
+        {{ tienda.sucursal }}: {{ tienda.direccion }}
+        <a [routerLink]="['/tiendas', tienda.id, 'editar']">Editar</a>
+        <button type="button" (click)="eliminar(tienda)">Eliminar</button>
+      </li>
     } @empty {
       <li>No hay tiendas registradas</li>
     }

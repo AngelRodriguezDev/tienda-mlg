@@ -3,3 +3,5 @@
   sucursal: string;
   direccion: string;
 }
+
+export type GuardarTienda = Omit<Tienda, 'id'>;

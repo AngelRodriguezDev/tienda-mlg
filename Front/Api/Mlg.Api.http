@@ -17,3 +17,48 @@ Content-Type: application/json
 
 ### Eliminar
 DELETE {{host}}/api/tiendas/4
+
+
+### Crear artículo
+POST {{host}}/api/articulos
+Content-Type: application/json
+
+{
+  "codigo": "TAZA-01",
+  "descripcion": "Taza de cerámica",
+  "precio": 99.50,
+  "imagen": null,
+  "stock": 10,
+  "tiendaIds": [5, 6]
+}
+
+### Listar artículos
+GET {{host}}/api/articulos
+
+### Crear cliente
+POST {{host}}/api/clientes
+Content-Type: application/json
+
+{
+  "nombre": "Ana",
+  "apellidos": "López",
+  "direccion": "Av. Reforma 100",
+  "email": "ana@correo.com",
+  "password": "Prueba123"
+}
+
+### Listar clientes
+GET {{host}}/api/clientes
+
+
+### Actualizar
+PUT {{host}}/api/clientes/1
+Content-Type: application/json
+
+{
+  "nombre": "Anahi",
+  "apellidos": "López",
+  "direccion": "Av. Reforma 100",
+  "email": "ana@correo.com",
+  "password": "Prueba123"
+}

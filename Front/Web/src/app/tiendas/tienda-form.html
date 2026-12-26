@@ -1,10 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+<h2>{{ id() ? 'Editar tienda' : 'Nueva tienda' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="guardar()">
+  <label for="sucursal">Sucursal</label>
+  <input id="sucursal" formControlName="sucursal" />
+  @if (form.controls.sucursal.touched && form.controls.sucursal.invalid) {
+    <small>La sucursal es obligatoria (máximo 100 caracteres)</small>
+  }
+
+  <label for="direccion">Dirección</label>
+  <input id="direccion" formControlName="direccion" />
+  @if (form.controls.direccion.touched && form.controls.direccion.invalid) {
+    <small>La dirección es obligatoria (máximo 250 caracteres)</small>
+  }
+
+  @if (error()) {
+    <p>{{ error() }}</p>
+  }
+
+  <button type="submit" [disabled]="guardando()">Guardar</button>
+  <a routerLink="/tiendas">Cancelar</a>
+</form>

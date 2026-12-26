@@ -1,10 +1,41 @@
-﻿<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+﻿<h2>Articulos</h2>
+
+<a routerLink="/articulos/nuevo">Nuevo articulo</a>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (error()) {
+  <p>{{ error() }}</p>
+} @else {
+  <table>
+    <thead>
+    <tr>
+      <th>Código</th>
+      <th>Descripción</th>
+      <th>Precio</th>
+      <th>Stock</th>
+      <th>Tiendas</th>
+      <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+      @for (articulo of articulos(); track articulo.id) {
+        <tr>
+          <td>{{ articulo.codigo }}</td>
+          <td>{{ articulo.descripcion }}</td>
+          <td>{{ articulo.precio | currency: 'MXN' : 'symbol-narrow' }}</td>
+          <td>{{ articulo.stock }}</td>
+          <td>{{ articulo.tiendaIds.length }}</td>
+          <td>
+            <a [routerLink]="['/articulos', articulo.id, 'editar']">Editar</a>
+            <button type="button" (click)="eliminar(articulo)">Eliminar</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6">No hay artículos registrados</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
