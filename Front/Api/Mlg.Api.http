@@ -71,3 +71,14 @@ Content-Type: application/json
 ### Clientes con token
 GET {{host}}/api/clientes
 Authorization: Bearer token
+
+### Comprar
+POST {{host}}/api/compras
+Content-Type: application/json
+Authorization: Bearer token
+
+{ "items": [ { "articuloId": 1, "cantidad": 2 } ] }
+
+### Mis compras
+GET {{host}}/api/compras
+Authorization: Bearer token

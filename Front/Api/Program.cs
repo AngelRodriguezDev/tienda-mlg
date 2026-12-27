@@ -9,6 +9,7 @@ using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Mlg.Api.Auth;
+using Mlg.Business.Compras;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +24,7 @@ builder.Services.AddDbContext<TiendaDbContext>(o =>
 builder.Services.AddScoped<ITiendaService, TiendaService>();
 builder.Services.AddScoped<IArticuloService, ArticuloService>();
 builder.Services.AddScoped<IClienteService, ClienteService>();
+builder.Services.AddScoped<ICompraService, CompraService>();
 builder.Services.AddSingleton<IPasswordHasher<Cliente>, PasswordHasher<Cliente>>();
 builder.Services.AddSingleton<TokenService>();
 
