@@ -12,7 +12,7 @@ public class CompraService(TiendaDbContext db) : ICompraService
             .OrderByDescending(x => x.Fecha)
             .Select(x => new CompraDto(
                 x.Id, x.Articulo.Descripcion, x.Cantidad,
-                x.PrecioUnitario, x.Cantidad * x.PrecioUnitario, x.Fecha))
+                x.PrecioUnitario, x.Cantidad * x.PrecioUnitario, DateTime.SpecifyKind(x.Fecha, DateTimeKind.Utc)))
             .ToListAsync();
 
     public async Task<string?> ComprarAsync(int clienteId, CrearCompraDto dto)

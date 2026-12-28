@@ -10,6 +10,7 @@ import {ClienteLista} from './clientes/cliente-lista';
 import {ClienteForm} from './clientes/cliente-form';
 import {Catalogo} from './catalogo/catalogo';
 import {Carrito} from './carrito/carrito';
+import {CompraLista} from './compras/compra-lista';
 
 export const routes: Routes = [
   {path: '', redirectTo: 'catalogo', pathMatch: 'full'},
@@ -25,4 +26,5 @@ export const routes: Routes = [
   {path: 'registro', component: Registro},
   {path: 'clientes', component: ClienteLista, canActivate: [authGuard]},
   {path: 'clientes/:id/editar', component: ClienteForm, canActivate: [authGuard]},
+  {path: 'compras', component: CompraLista, canActivate: [authGuard]},
 ];

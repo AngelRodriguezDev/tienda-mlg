@@ -2,6 +2,7 @@
 
 @if (comprado()) {
   <p>¡Gracias por tu compra!</p>
+  <a routerLink="/compras">Mis Compras</a>
   <a routerLink="/catalogo">Seguir comprando</a>
 } @else if (carrito.items().length === 0) {
   <p>Tu carrito está vacío</p>

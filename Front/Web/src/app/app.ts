@@ -15,7 +15,7 @@ import { CarritoService } from './carrito/carrito-service';
 export class App {
   protected readonly auth = inject(AuthService);
   private readonly router = inject(Router);
-  private readonly carrito = inject(CarritoService);
+  protected readonly carrito = inject(CarritoService);
 
   protected salir() {
     this.auth.salir();
