@@ -4,6 +4,7 @@ import {RouterLink} from '@angular/router';
 import {inject} from '@angular/core';
 import {AuthService} from './auth/auth-service';
 import {Router} from '@angular/router';
+import { CarritoService } from './carrito/carrito-service';
 
 @Component({
   imports: [RouterOutlet, RouterLink],
@@ -14,6 +15,7 @@ import {Router} from '@angular/router';
 export class App {
   protected readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly carrito = inject(CarritoService);
 
   protected salir() {
     this.auth.salir();

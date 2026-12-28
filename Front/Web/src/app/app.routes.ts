@@ -8,9 +8,13 @@ import {Registro} from './registro/registro';
 import {authGuard} from './auth/auth-guard';
 import {ClienteLista} from './clientes/cliente-lista';
 import {ClienteForm} from './clientes/cliente-form';
+import {Catalogo} from './catalogo/catalogo';
+import {Carrito} from './carrito/carrito';
 
 export const routes: Routes = [
-  {path: '', redirectTo: 'tiendas', pathMatch: 'full'},
+  {path: '', redirectTo: 'catalogo', pathMatch: 'full'},
+  {path: 'catalogo', component: Catalogo},
+  {path: 'carrito', component: Carrito, canActivate: [authGuard]},
   {path: 'tiendas', component: TiendaLista},
   {path: 'tiendas/nueva', component: TiendaForm, canActivate: [authGuard]},
   {path: 'tiendas/:id/editar', component: TiendaForm, canActivate: [authGuard]},

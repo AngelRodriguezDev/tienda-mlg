@@ -1,0 +1,33 @@
+﻿<h2>Catálogo</h2>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (error()) {
+  <p>{{ error() }}</p>
+} @else {
+  <div class="catalogo">
+    @for (articulo of articulos(); track articulo.id) {
+      <article>
+        @if (articulo.imagen) {
+          <img [src]="articulo.imagen" [alt]="articulo.descripcion" width="160" />
+        }
+        <h3>{{ articulo.descripcion }}</h3>
+        <p>{{ articulo.precio | currency: 'MXN' : 'symbol-narrow' }}</p>
+
+        @if (articulo.stock === 0) {
+          <p>Agotado</p>
+        } @else {
+          <button
+            type="button"
+            (click)="carrito.agregar(articulo)"
+            [disabled]="carrito.cantidadDe(articulo.id) >= articulo.stock"
+          >
+            Agregar al carrito
+          </button>
+        }
+      </article>
+    } @empty {
+      <p>No hay artículos disponibles</p>
+    }
+  </div>
+}

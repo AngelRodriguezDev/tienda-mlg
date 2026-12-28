@@ -24,7 +24,7 @@ export class ArticuloLista implements OnInit {
         this.cargando.set(false);
       },
       error: () => {
-        this.error.set('No se pudieron cargar las articulos');
+        this.error.set('No se pudieron cargar los articulos');
         this.cargando.set(false);
       },
     });

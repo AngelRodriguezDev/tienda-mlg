@@ -1,0 +1,57 @@
+﻿<h2>Carrito</h2>
+
+@if (comprado()) {
+  <p>¡Gracias por tu compra!</p>
+  <a routerLink="/catalogo">Seguir comprando</a>
+} @else if (carrito.items().length === 0) {
+  <p>Tu carrito está vacío</p>
+  <a routerLink="/catalogo">Ver catálogo</a>
+} @else {
+  <table>
+    <thead>
+    <tr>
+      <th>Artículo</th>
+      <th>Precio</th>
+      <th>Cantidad</th>
+      <th>Subtotal</th>
+      <th></th>
+    </tr>
+    </thead>
+    <tbody>
+      @for (item of carrito.items(); track item.articulo.id) {
+        <tr>
+          <td>{{ item.articulo.descripcion }}</td>
+          <td>{{ item.articulo.precio | currency: 'MXN' : 'symbol-narrow' }}</td>
+          <td>
+            <button
+              type="button"
+              aria-label="Quitar una pieza"
+              (click)="carrito.cambiar(item.articulo.id, item.cantidad - 1)"
+            >
+              −
+            </button>
+            {{ item.cantidad }}
+            <button
+              type="button"
+              aria-label="Agregar una pieza"
+              (click)="carrito.agregar(item.articulo)"
+              [disabled]="item.cantidad >= item.articulo.stock"
+            >
+              +
+            </button>
+          </td>
+          <td>{{ item.cantidad * item.articulo.precio | currency: 'MXN' : 'symbol-narrow' }}</td>
+          <td><button type="button" (click)="carrito.quitar(item.articulo.id)">Quitar</button></td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <p>Total: {{ carrito.total() | currency: 'MXN' : 'symbol-narrow' }}</p>
+
+  @if (error()) {
+    <p>{{ error() }}</p>
+  }
+
+  <button type="button" (click)="comprar()" [disabled]="comprando()">Comprar</button>
+}
