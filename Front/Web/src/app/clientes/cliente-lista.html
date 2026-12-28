@@ -3,31 +3,37 @@
 @if (cargando()) {
   <p>Cargando...</p>
 } @else if (error()) {
-  <p>{{ error() }}</p>
+  <p class="error">{{ error() }}</p>
 } @else {
-  <table>
-    <thead>
-    <tr>
-      <th>Nombre</th>
-      <th>Correo</th>
-      <th>Dirección</th>
-      <th>Acciones</th>
-    </tr>
-    </thead>
-    <tbody>
-      @for (cliente of clientes(); track cliente.id) {
-        <tr>
-          <td>{{ cliente.nombre }} {{ cliente.apellidos }}</td>
-          <td>{{ cliente.email }}</td>
-          <td>{{ cliente.direccion }}</td>
-          <td>
-            @if (cliente.id === auth.cliente()?.id) {
-              <a [routerLink]="['/clientes', cliente.id, 'editar']">Editar</a>
-              <button type="button" (click)="eliminar(cliente)">Eliminar</button>
-            }
-          </td>
-        </tr>
-      }
-    </tbody>
-  </table>
+  <div class="tabla">
+    <table mat-table [dataSource]="clientes()">
+
+      <ng-container matColumnDef="nombre">
+        <th mat-header-cell *matHeaderCellDef>Nombre</th>
+        <td mat-cell *matCellDef="let cliente">{{ cliente.nombre }} {{ cliente.apellidos }}</td>
+      </ng-container>
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef>Correo</th>
+        <td mat-cell *matCellDef="let cliente">{{ cliente.email }}</td>
+      </ng-container>
+      <ng-container matColumnDef="direccion">
+        <th mat-header-cell *matHeaderCellDef>Dirección</th>
+        <td mat-cell *matCellDef="let cliente">{{ cliente.direccion }}</td>
+      </ng-container>
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef>Acciones</th>
+        <td mat-cell *matCellDef="let cliente">
+          @if (cliente.id === auth.cliente()?.id) {
+            <a matButton [routerLink]="['/clientes', cliente.id, 'editar']">Editar</a>
+            <button matButton type="button" (click)="eliminar(cliente)">Eliminar</button>
+          }
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+      <tr mat-row *matRowDef="let fila; columns: columnas"></tr>
+      <tr *matNoDataRow>
+        <td [attr.colspan]="columnas.length">No hay clientes registrados</td>
+      </tr>
+    </table>
+  </div>
 }

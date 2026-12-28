@@ -3,10 +3,11 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CarritoService } from './carrito-service';
-
+import { MatButtonModule } from '@angular/material/button';
+import { MatTableModule } from '@angular/material/table';
 @Component({
   selector: 'app-carrito',
-  imports: [CurrencyPipe, RouterLink],
+  imports: [CurrencyPipe, RouterLink, MatButtonModule, MatTableModule],
   templateUrl: './carrito.html',
 })
 export class Carrito {
@@ -15,6 +16,7 @@ export class Carrito {
   protected readonly comprando = signal(false);
   protected readonly comprado = signal(false);
   protected readonly error = signal('');
+  protected readonly columnas = ['articulo','precio', 'cantidad', 'subtotal','acciones'];
 
   protected comprar() {
     this.comprando.set(true);

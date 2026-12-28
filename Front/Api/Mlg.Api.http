@@ -22,7 +22,7 @@ DELETE {{host}}/api/tiendas/4
 ### Crear artículo
 POST {{host}}/api/articulos
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJNbGcuV2ViIiwiaXNzIjoiTWxnLkFwaSIsImV4cCI6MTc5ODQ0OTg4NCwic3ViIjoiMSIsIm5hbWUiOiJBbmFoaSIsImlhdCI6MTc5ODQ0MjY4NCwibmJmIjoxNzk4NDQyNjg0fQ.unt6mLmyThu6Gx4IwSkAnnVOlGOMf7OiMrP8u4dZSq4
+Authorization: Bearer token
 
 {
   "codigo": "TAZA-011",

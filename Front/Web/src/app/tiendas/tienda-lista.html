@@ -1,21 +1,37 @@
 ﻿<h2>Tiendas</h2>
 
-<a routerLink="/tiendas/nueva">Nueva tienda</a>
+<a routerLink="/tiendas/nueva" matButton="filled">Nueva tienda</a>
 
 @if (cargando()) {
   <p>Cargando...</p>
 } @else if (error()) {
-  <p>{{ error() }}</p>
+  <p class="error">{{ error() }}</p>
 } @else {
-  <ul>
-    @for (tienda of tiendas(); track tienda.id) {
-      <li>
-        {{ tienda.sucursal }}: {{ tienda.direccion }}
-        <a [routerLink]="['/tiendas', tienda.id, 'editar']">Editar</a>
-        <button type="button" (click)="eliminar(tienda)">Eliminar</button>
-      </li>
-    } @empty {
-      <li>No hay tiendas registradas</li>
-    }
-  </ul>
+  <div class="tabla">
+    <table mat-table [dataSource]="tiendas()">
+      <ng-container matColumnDef="sucursal">
+        <th mat-header-cell *matHeaderCellDef>Sucursal</th>
+        <td mat-cell *matCellDef="let tienda">{{ tienda.sucursal }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="direccion">
+        <th mat-header-cell *matHeaderCellDef>Dirección</th>
+        <td mat-cell *matCellDef="let tienda">{{ tienda.direccion }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef>Acciones</th>
+        <td mat-cell *matCellDef="let tienda">
+          <a matButton [routerLink]="['/tiendas', tienda.id, 'editar']">Editar</a>
+          <button matButton type="button" (click)="eliminar(tienda)">Eliminar</button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+      <tr mat-row *matRowDef="let fila; columns: columnas"></tr>
+      <tr *matNoDataRow>
+        <td [attr.colspan]="columnas.length">No hay tiendas registradas</td>
+      </tr>
+    </table>
+  </div>
 }

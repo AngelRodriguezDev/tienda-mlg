@@ -2,11 +2,14 @@
 import { Tienda } from './tienda';
 import { TiendaService } from './tienda-service';
 import {RouterLink} from "@angular/router";
-
+import { MatButtonModule } from '@angular/material/button';
+import { MatTableModule } from '@angular/material/table';
+import { switchMap } from 'rxjs';
+import { Avisos } from '../avisos/avisos';
 @Component({
   selector: 'app-tienda-lista',
   templateUrl: './tienda-lista.html',
-  imports: [RouterLink]
+  imports: [RouterLink, MatButtonModule, MatTableModule]
 })
 export class TiendaLista implements OnInit {
   private readonly servicio = inject(TiendaService);
@@ -14,7 +17,8 @@ export class TiendaLista implements OnInit {
   protected readonly tiendas = signal<Tienda[]>([]);
   protected readonly cargando = signal(true);
   protected readonly error = signal('');
-
+  protected readonly columnas = ['sucursal', 'direccion', 'acciones'];
+  private readonly avisos = inject(Avisos);
   ngOnInit() {
     this.servicio.listar().subscribe({
       next: tiendas => {
@@ -29,11 +33,15 @@ export class TiendaLista implements OnInit {
   }
 
   protected eliminar(tienda: Tienda) {
-    if (!confirm(`¿Eliminar la tienda ${tienda.sucursal}?`)) return;
-
-    this.servicio.eliminar(tienda.id).subscribe({
-      next: () => this.tiendas.update(lista => lista.filter(t => t.id !== tienda.id)),
-      error: () => alert('No se pudo eliminar la tienda'),
-    });
+    this.avisos
+      .confirmar(`¿Eliminar la tienda ${tienda.sucursal}?`)
+      .pipe(switchMap(() => this.servicio.eliminar(tienda.id)))
+      .subscribe({
+        next: () => {
+          this.tiendas.update(lista => lista.filter(t => t.id !== tienda.id));
+          this.avisos.avisar('Tienda eliminada');
+        },
+        error: () => this.avisos.avisar('No se pudo eliminar la tienda'),
+      });
   }
 }

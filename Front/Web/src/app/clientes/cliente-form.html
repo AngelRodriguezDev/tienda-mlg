@@ -1,34 +1,36 @@
 ﻿<h2>Editar mis datos</h2>
 
 <form [formGroup]="form" (ngSubmit)="guardar()">
-  <label for="nombre">Nombre</label>
-  <input id="nombre" autocomplete="given-name" formControlName="nombre" />
-  @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
-    <small>El nombre es obligatorio (máximo 100 caracteres)</small>
-  }
+  <mat-form-field>
+    <mat-label>Nombre</mat-label>
+    <input matInput type="text" autocomplete="given-name" formControlName="nombre" />
+    <mat-error>El nombre es obligatorio (máximo 100 caracteres)</mat-error>
+  </mat-form-field>
 
-  <label for="apellidos">Apellidos</label>
-  <input id="apellidos" autocomplete="family-name" formControlName="apellidos" />
-  @if (form.controls.apellidos.touched && form.controls.apellidos.invalid) {
-    <small>Los apellidos son obligatorios (máximo 100 caracteres)</small>
-  }
+  <mat-form-field>
+    <mat-label>Apellidos</mat-label>
+    <input matInput type="text" autocomplete="family-name" formControlName="apellidos" />
+    <mat-error>Los apellidos son obligatorios (máximo 100 caracteres)</mat-error>
+  </mat-form-field>
 
-  <label for="direccion">Dirección</label>
-  <input id="direccion" autocomplete="street-address" formControlName="direccion" />
-  @if (form.controls.direccion.touched && form.controls.direccion.invalid) {
-    <small>La dirección es obligatoria (máximo 250 caracteres)</small>
-  }
+  <mat-form-field>
+    <mat-label>Dirección</mat-label>
+    <input matInput type="text" autocomplete="street-address" formControlName="direccion" />
+    <mat-error>La dirección es obligatoria (máximo 250 caracteres)</mat-error>
+  </mat-form-field>
 
-  <label for="email">Correo</label>
-  <input id="email" type="email" autocomplete="email" formControlName="email" />
-  @if (form.controls.email.touched && form.controls.email.invalid) {
-    <small>Escribe un correo válido</small>
-  }
+  <mat-form-field>
+    <mat-label>Correo</mat-label>
+    <input matInput type="email" autocomplete="email" formControlName="email" />
+    <mat-error>Escribe un correo válido</mat-error>
+  </mat-form-field>
 
   @if (error()) {
-    <p>{{ error() }}</p>
+    <p class="error">{{ error() }}</p>
   }
 
-  <button type="submit" [disabled]="guardando()">Guardar</button>
-  <a routerLink="/clientes">Cancelar</a>
+  <div class="acciones">
+    <button matButton="filled" type="submit" [disabled]="guardando()">Guardar</button>
+    <a matButton routerLink="/clientes">Cancelar</a>
+  </div>
 </form>

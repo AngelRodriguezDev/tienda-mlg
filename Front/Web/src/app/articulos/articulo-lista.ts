@@ -4,11 +4,14 @@ import { ArticuloService } from './articulo-service';
 import {RouterLink} from "@angular/router";
 import {CurrencyPipe} from "@angular/common";
 import {HttpErrorResponse} from "@angular/common/http";
-
+import { MatButtonModule } from '@angular/material/button';
+import { MatTableModule } from '@angular/material/table';
+import { switchMap } from 'rxjs';
+import { Avisos } from '../avisos/avisos';
 @Component({
   selector: 'app-articulo-lista',
   templateUrl: './articulo-lista.html',
-  imports: [RouterLink, CurrencyPipe]
+  imports: [RouterLink, CurrencyPipe, MatButtonModule, MatTableModule]
 })
 export class ArticuloLista implements OnInit {
   private readonly servicio = inject(ArticuloService);
@@ -16,7 +19,8 @@ export class ArticuloLista implements OnInit {
   protected readonly articulos = signal<Articulo[]>([]);
   protected readonly cargando = signal(true);
   protected readonly error = signal('');
-
+  protected readonly columnas = ['codigo', 'descripcion', 'precio', 'stock', 'tiendas', 'acciones'];
+  private readonly avisos = inject(Avisos);
   ngOnInit() {
     this.servicio.listar().subscribe({
       next: articulos => {
@@ -31,11 +35,16 @@ export class ArticuloLista implements OnInit {
   }
 
   protected eliminar(articulo: Articulo) {
-    if (!confirm(`¿Eliminar la articulo ${articulo.codigo}?`)) return;
-
-    this.servicio.eliminar(articulo.id).subscribe({
-      next: () => this.articulos.update(lista => lista.filter(t => t.id !== articulo.id)),
-      error: (e: HttpErrorResponse) => alert(e.error?.detail ?? 'No se pudo eliminar el artículo'),
-    });
+    this.avisos
+      .confirmar(`¿Eliminar el artículo ${articulo.codigo}?`)
+      .pipe(switchMap(() => this.servicio.eliminar(articulo.id)))
+      .subscribe({
+        next: () => {
+          this.articulos.update(lista => lista.filter(a => a.id !== articulo.id));
+          this.avisos.avisar('Artículo eliminado');
+        },
+        error: (e: HttpErrorResponse) =>
+          this.avisos.avisar(e.error?.detail ?? 'No se pudo eliminar el artículo'),
+      });
   }
 }

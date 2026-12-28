@@ -2,57 +2,76 @@
 
 @if (comprado()) {
   <p>¡Gracias por tu compra!</p>
-  <a routerLink="/compras">Mis Compras</a>
+  <a routerLink="/compras">Mis compras</a>
   <a routerLink="/catalogo">Seguir comprando</a>
 } @else if (carrito.items().length === 0) {
   <p>Tu carrito está vacío</p>
   <a routerLink="/catalogo">Ver catálogo</a>
 } @else {
-  <table>
-    <thead>
-    <tr>
-      <th>Artículo</th>
-      <th>Precio</th>
-      <th>Cantidad</th>
-      <th>Subtotal</th>
-      <th></th>
-    </tr>
-    </thead>
-    <tbody>
-      @for (item of carrito.items(); track item.articulo.id) {
-        <tr>
-          <td>{{ item.articulo.descripcion }}</td>
-          <td>{{ item.articulo.precio | currency: 'MXN' : 'symbol-narrow' }}</td>
-          <td>
-            <button
-              type="button"
-              aria-label="Quitar una pieza"
-              (click)="carrito.cambiar(item.articulo.id, item.cantidad - 1)"
-            >
-              −
-            </button>
-            {{ item.cantidad }}
-            <button
-              type="button"
-              aria-label="Agregar una pieza"
-              (click)="carrito.agregar(item.articulo)"
-              [disabled]="item.cantidad >= item.articulo.stock"
-            >
-              +
-            </button>
-          </td>
-          <td>{{ item.cantidad * item.articulo.precio | currency: 'MXN' : 'symbol-narrow' }}</td>
-          <td><button type="button" (click)="carrito.quitar(item.articulo.id)">Quitar</button></td>
-        </tr>
-      }
-    </tbody>
-  </table>
+  <div class="tabla">
+    <table mat-table [dataSource]="carrito.items()">
+      <ng-container matColumnDef="articulo">
+        <th mat-header-cell *matHeaderCellDef>Artículo</th>
+        <td mat-cell *matCellDef="let item">{{ item.articulo.descripcion }}</td>
+      </ng-container>
 
-  <p>Total: {{ carrito.total() | currency: 'MXN' : 'symbol-narrow' }}</p>
+      <ng-container matColumnDef="precio">
+        <th mat-header-cell *matHeaderCellDef>Precio</th>
+        <td mat-cell *matCellDef="let item">
+          {{ item.articulo.precio | currency: 'MXN' : 'symbol-narrow' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="cantidad">
+        <th mat-header-cell *matHeaderCellDef>Cantidad</th>
+        <td mat-cell *matCellDef="let item">
+          <button
+            matButton
+            type="button"
+            aria-label="Quitar una pieza"
+            (click)="carrito.cambiar(item.articulo.id, item.cantidad - 1)"
+          >
+            −
+          </button>
+          {{ item.cantidad }}
+          <button
+            matButton
+            type="button"
+            aria-label="Agregar una pieza"
+            (click)="carrito.agregar(item.articulo)"
+            [disabled]="item.cantidad >= item.articulo.stock"
+          >
+            +
+          </button>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="subtotal">
+        <th mat-header-cell *matHeaderCellDef>Subtotal</th>
+        <td mat-cell *matCellDef="let item">
+          {{ item.cantidad * item.articulo.precio | currency: 'MXN' : 'symbol-narrow' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let item">
+          <button matButton type="button" (click)="carrito.quitar(item.articulo.id)">Quitar</button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+      <tr mat-row *matRowDef="let fila; columns: columnas"></tr>
+    </table>
+  </div>
+
+  <p class="total">Total: {{ carrito.total() | currency: 'MXN' : 'symbol-narrow' }}</p>
 
   @if (error()) {
-    <p>{{ error() }}</p>
+    <p class="error">{{ error() }}</p>
   }
 
-  <button type="button" (click)="comprar()" [disabled]="comprando()">Comprar</button>
+  <button matButton="filled" type="button" (click)="comprar()" [disabled]="comprando()">
+    Comprar
+  </button>
 }

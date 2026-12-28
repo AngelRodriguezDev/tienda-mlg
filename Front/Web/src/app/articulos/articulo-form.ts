@@ -6,10 +6,13 @@ import { Observable } from 'rxjs';
 import { Tienda } from '../tiendas/tienda';
 import { TiendaService } from '../tiendas/tienda-service';
 import { ArticuloService } from './articulo-service';
-
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import {MatSelectModule} from '@angular/material/select';
 @Component({
   selector: 'app-articulo-form',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule],
   templateUrl: './articulo-form.html',
 })
 export class ArticuloForm implements OnInit {
@@ -45,11 +48,6 @@ export class ArticuloForm implements OnInit {
       next: articulo => this.form.patchValue({ ...articulo, imagen: articulo.imagen ?? '' }),
       error: () => this.error.set('No se encontró el artículo'),
     });
-  }
-
-  protected alternarTienda(id: number, marcada: boolean) {
-    const control = this.form.controls.tiendaIds;
-    control.setValue(marcada ? [...control.value, id] : control.value.filter(t => t !== id));
   }
 
   protected guardar() {

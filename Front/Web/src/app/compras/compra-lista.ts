@@ -1,12 +1,12 @@
 ﻿import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { Articulo } from '../articulos/articulo';
-import { ArticuloService } from '../articulos/articulo-service';
 import {Compra, CompraService } from './compra-service';
+import { MatButtonModule } from '@angular/material/button';
+import { MatTableModule } from '@angular/material/table';
 
 @Component({
   selector: 'app-compra-lista',
-  imports: [CurrencyPipe,DatePipe],
+  imports: [CurrencyPipe,DatePipe,MatButtonModule,MatTableModule],
   templateUrl: './compra-lista.html',
 })
 export class CompraLista implements OnInit {
@@ -15,6 +15,7 @@ export class CompraLista implements OnInit {
   protected readonly compras = signal<Compra[]>([]);
   protected readonly cargando = signal(true);
   protected readonly error = signal('');
+  protected readonly columnas = ['fecha', 'articulo', 'cantidad', 'precio', 'total'];
 
   ngOnInit() {
     this.servicio.listar().subscribe({

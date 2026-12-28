@@ -11,3 +11,24 @@ main {
 .error {
   color: var(--mat-sys-error);
 }
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 420px;
+}
+
+.acciones {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tabla {
+  margin-top: 1rem;
+  overflow-x: auto;
+}
+
+.total {
+  font: var(--mat-sys-title-large);
+}

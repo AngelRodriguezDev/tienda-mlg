@@ -5,11 +5,14 @@ import {RouterLink} from "@angular/router";
 import {HttpErrorResponse} from "@angular/common/http";
 import {Router} from "@angular/router";
 import {AuthService} from "../auth/auth-service";
-
+import { MatButtonModule } from '@angular/material/button';
+import { MatTableModule } from '@angular/material/table';
+import { switchMap } from 'rxjs';
+import { Avisos } from '../avisos/avisos';
 @Component({
   selector: 'app-cliente-lista',
   templateUrl: './cliente-lista.html',
-  imports: [RouterLink]
+  imports: [RouterLink, MatButtonModule, MatTableModule]
 })
 export class ClienteLista implements OnInit {
   private readonly servicio = inject(ClienteService);
@@ -19,6 +22,8 @@ export class ClienteLista implements OnInit {
   protected readonly error = signal('');
   protected readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  protected readonly columnas = ['nombre', 'email', 'direccion', 'acciones'];
+  private readonly avisos = inject(Avisos);
 
   ngOnInit() {
     this.servicio.listar().subscribe({
@@ -34,14 +39,16 @@ export class ClienteLista implements OnInit {
   }
 
   protected eliminar(cliente: Cliente) {
-    if (!confirm('¿Eliminar tu cuenta? No se puede deshacer.')) return;
-
-    this.servicio.eliminar(cliente.id).subscribe({
-      next: () => {
-        this.auth.salir();
-        this.router.navigate(['/login']);
-      },
-      error: (e: HttpErrorResponse) => alert(e.error?.detail ?? 'No se pudo eliminar la cuenta'),
-    });
+    this.avisos
+      .confirmar('¿Eliminar tu cuenta? No se puede deshacer.')
+      .pipe(switchMap(() => this.servicio.eliminar(cliente.id)))
+      .subscribe({
+        next: () => {
+          this.auth.salir();
+          this.router.navigate(['/login']);
+          this.avisos.avisar('Cuenta eliminada');
+        },
+        error: (e: HttpErrorResponse) => this.avisos.avisar(e.error?.detail ?? 'No se pudo eliminar la cuenta'),
+      });
   }
 }
