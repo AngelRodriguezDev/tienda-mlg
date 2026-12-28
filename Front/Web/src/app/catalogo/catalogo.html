@@ -3,29 +3,35 @@
 @if (cargando()) {
   <p>Cargando...</p>
 } @else if (error()) {
-  <p>{{ error() }}</p>
+  <p class="error">{{ error() }}</p>
 } @else {
   <div class="catalogo">
     @for (articulo of articulos(); track articulo.id) {
-      <article>
+      <mat-card appearance="outlined">
         @if (articulo.imagen) {
-          <img [src]="articulo.imagen" [alt]="articulo.descripcion" width="160" />
-        }
-        <h3>{{ articulo.descripcion }}</h3>
-        <p>{{ articulo.precio | currency: 'MXN' : 'symbol-narrow' }}</p>
-
-        @if (articulo.stock === 0) {
-          <p>Agotado</p>
+          <img mat-card-image [src]="articulo.imagen" [alt]="articulo.descripcion" />
         } @else {
+          <div class="sin-imagen">Sin imagen</div>
+        }
+
+        <mat-card-header>
+          <mat-card-title>{{ articulo.descripcion }}</mat-card-title>
+          <mat-card-subtitle>
+            {{ articulo.precio | currency: 'MXN' : 'symbol-narrow' }}
+          </mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-actions>
           <button
+            matButton="filled"
             type="button"
             (click)="carrito.agregar(articulo)"
             [disabled]="carrito.cantidadDe(articulo.id) >= articulo.stock"
           >
-            Agregar al carrito
+            {{ articulo.stock === 0 ? 'Agotado' : 'Agregar al carrito' }}
           </button>
-        }
-      </article>
+        </mat-card-actions>
+      </mat-card>
     } @empty {
       <p>No hay artículos disponibles</p>
     }

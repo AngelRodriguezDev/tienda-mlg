@@ -1,13 +1,16 @@
-﻿import { CurrencyPipe } from '@angular/common';
-import { Component, inject, OnInit, signal } from '@angular/core';
-import { Articulo } from '../articulos/articulo';
-import { ArticuloService } from '../articulos/articulo-service';
-import { CarritoService } from '../carrito/carrito-service';
+﻿import {CurrencyPipe} from '@angular/common';
+import {Component, inject, OnInit, signal} from '@angular/core';
+import {Articulo} from '../articulos/articulo';
+import {ArticuloService} from '../articulos/articulo-service';
+import {CarritoService} from '../carrito/carrito-service';
+import {MatButtonModule} from '@angular/material/button';
+import {MatCardModule} from '@angular/material/card';
 
 @Component({
   selector: 'app-catalogo',
-  imports: [CurrencyPipe],
+  imports: [CurrencyPipe, MatButtonModule, MatCardModule],
   templateUrl: './catalogo.html',
+  styleUrl: './catalogo.css',
 })
 export class Catalogo implements OnInit {
   protected readonly carrito = inject(CarritoService);

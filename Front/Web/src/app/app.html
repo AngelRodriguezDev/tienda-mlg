@@ -1,17 +1,32 @@
-<h1>Tienda MLG</h1>
-<nav>
-  @if (auth.cliente(); as cliente) {
-    <span>Hola, {{ cliente.nombre }}</span>
-    <button type="button" (click)="salir()">Salir</button>
-    <a routerLink="/clientes">Clientes</a>
-    <a routerLink="/compras">Mis Compras</a>
-  } @else {
-    <a routerLink="/login">Iniciar sesión</a>
-  }
-  <a routerLink="/tiendas">Tiendas</a>
-  <a routerLink="/articulos">Artículos</a>
-  <a routerLink="/catalogo">Catálogo</a>
-  <a routerLink="/carrito">Carrito ({{ carrito.piezas() }})</a>
-</nav>
+<mat-toolbar>
+  <a matButton routerLink="/catalogo">Tienda MLG</a>
+  <a matButton routerLink="/tiendas">Tiendas</a>
+  <a matButton routerLink="/articulos">Artículos</a>
 
-<router-outlet />
+  <span class="espacio"></span>
+
+  <a
+    matIconButton
+    routerLink="/carrito"
+    [attr.aria-label]="'Carrito, ' + carrito.piezas() + ' piezas'"
+  >
+    <mat-icon [matBadge]="carrito.piezas()" [matBadgeHidden]="carrito.piezas() === 0">
+      shopping_cart
+    </mat-icon>
+  </a>
+
+  @if (auth.cliente(); as cliente) {
+    <button matButton type="button" [matMenuTriggerFor]="cuenta">Hola, {{ cliente.nombre }}</button>
+    <mat-menu #cuenta>
+      <a mat-menu-item routerLink="/compras">Mis compras</a>
+      <a mat-menu-item routerLink="/clientes">Clientes</a>
+      <button mat-menu-item type="button" (click)="salir()">Salir</button>
+    </mat-menu>
+  } @else {
+    <a matButton routerLink="/login">Iniciar sesión</a>
+  }
+</mat-toolbar>
+
+<main>
+  <router-outlet />
+</main>
